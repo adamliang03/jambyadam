@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.zip
+
+# Backup & deploy copies
+backup/
+jam-deploy/
+
+# Export outputs (regenerate locally)
+export/

@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Jam by Adam — 品牌提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.cdnfonts.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/futura-pt" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #ffffff;
+    --ice: #F4F7FA;
+    --mist: #E8EEF4;
+    --sky-light: #D4E4F0;
+    --sky: #A8C4DC;
+    --slate: #6B8FA8;
+    --slate-deep: #4A6B82;
+    --charcoal: #2C3338;
+    --graphite: #4A5560;
+    --fog: #8A939C;
+    --soft-ash: #E4E8EC;
+    --font-logo: 'Futura PT', 'Futura', 'Century Gothic', 'Trebuchet MS', sans-serif;
+    --font-display: 'Instrument Sans', 'Helvetica Neue', Helvetica, sans-serif;
+    --font-body: 'Noto Sans SC', 'Instrument Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--canvas);
+    color: var(--graphite);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .announcement {
+    background: var(--mist);
+    text-align: center;
+    padding: 10px 24px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--charcoal);
+    font-weight: 500;
+    position: relative;
+    z-index: 200;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--soft-ash);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo,
+  .footer-brand {
+    font-family: var(--font-logo);
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: var(--charcoal);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .logo-mark {
+    letter-spacing: 0.08em;
+    font-weight: 400;
+    padding: 0 0.12em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 0.45; }
+  .nav-cta {
+    background: var(--slate-deep) !important;
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 12px !important;
+  }
+  .nav-cta:hover { opacity: 0.88 !important; }
+
+  .hero-wrap {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; }
+  .hero-bg-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% center;
+    filter: contrast(1.05) saturate(1.06);
+  }
+  .hero-bg-photo-vivid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% center;
+    filter: contrast(1.1) saturate(1.24) brightness(1.03);
+    mask-image: linear-gradient(90deg, transparent 38%, rgba(0,0,0,0.35) 52%, black 68%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 38%, rgba(0,0,0,0.35) 52%, black 68%);
+    pointer-events: none;
+  }
+  .hero-bg-tint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(42, 54, 64, 0.58) 0%,
+      rgba(42, 54, 64, 0.34) 40%,
+      rgba(42, 54, 64, 0.1) 62%,
+      rgba(255, 255, 255, 0) 80%
+    );
+  }
+  .hero-fog {
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(ellipse at 18% 50%, rgba(255,255,255,0.22) 0%, transparent 65%);
+    animation: fogDrift 18s ease-in-out infinite;
+    opacity: 0.35;
+  }
+  .hero-fog.f2 {
+    animation-delay: -9s;
+    animation-duration: 24s;
+    opacity: 0.22;
+    background: radial-gradient(ellipse at 30% 55%, rgba(212,228,240,0.28) 0%, transparent 60%);
+  }
+  @keyframes fogDrift {
+    0%, 100% { transform: translateX(-4%) translateY(0); opacity: 0.35; }
+    50% { transform: translateX(6%) translateY(-2%); opacity: 0.5; }
+  }
+  .hero-rain {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      100deg,
+      transparent,
+      transparent 80px,
+      rgba(168, 196, 220, 0.06) 80px,
+      rgba(168, 196, 220, 0.06) 81px
+    );
+    animation: rainFall 0.8s linear infinite;
+    pointer-events: none;
+    mask-image: linear-gradient(105deg, black 0%, black 55%, transparent 85%);
+    -webkit-mask-image: linear-gradient(105deg, black 0%, black 55%, transparent 85%);
+  }
+  @keyframes rainFall {
+    0% { background-position: 0 0; }
+    100% { background-position: -120px 600px; }
+  }
+  .hero {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 48px 100px;
+    width: 100%;
+  }
+  .hero-text { max-width: 640px; }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.68);
+    margin-bottom: 20px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 600;
+    line-height: 1.05;
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+  .hero-title-lead { color: rgba(255, 255, 255, 0.88); }
+  .hero-title em { font-style: normal; font-weight: 700; color: var(--sky-light); }
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.85;
+    color: rgba(255, 255, 255, 0.86);
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+  .btn-primary {
+    background: var(--slate-deep);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    font-family: var(--font-body);
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    border: 1px solid var(--charcoal);
+    color: var(--charcoal);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(4px);
+  }
+  .btn-outline:hover { background: var(--charcoal); color: white; }
+
+  .marquee-wrap {
+    border-top: 1px solid var(--soft-ash);
+    border-bottom: 1px solid var(--soft-ash);
+    padding: 18px 0;
+    overflow: hidden;
+    background: var(--ice);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 64px;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--fog);
+    flex-shrink: 0;
+  }
+  .marquee-dot { color: var(--slate); margin: 0 8px; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fog);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 600;
+    color: var(--charcoal);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: normal; font-weight: 700; color: var(--slate-deep); }
+  .section-body {
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--graphite);
+    max-width: 560px;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .story-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--soft-ash);
+    margin-top: 48px;
+    border: 1px solid var(--soft-ash);
+  }
+  .stat-cell { background: var(--canvas); padding: 28px 24px; }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-number em { font-style: normal; color: var(--slate-deep); }
+  .stat-label { font-size: 11px; letter-spacing: 0.08em; color: var(--fog); font-weight: 500; }
+  .story-image img,
+  .story-image video {
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 3/4;
+    display: block;
+    border-radius: 2px;
+    background: var(--mist);
+  }
+  .story-image video,
+  .product-image video {
+    pointer-events: none;
+  }
+
+  .products-section { background: var(--ice); padding: 100px 0; max-width: 100%; }
+  .products-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 56px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .product-card { cursor: pointer; }
+  .product-image {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: var(--mist);
+  }
+  .product-image img,
+  .product-image video {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    background: var(--mist);
+  }
+  .product-card:hover .product-image img,
+  .product-card:hover .product-image video { transform: scale(1.04); }
+  .product-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--slate-deep);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-weight: 500;
+  }
+  .product-name {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .product-sub { font-size: 12px; color: var(--fog); }
+
+  .brand-spread {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .brand-spread-visual {
+    background-image: url('jam_by_adam_images/product6.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    aspect-ratio: 3/4;
+    border-radius: 2px;
+  }
+  .brand-spread-quote {
+    font-family: var(--font-body);
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--charcoal);
+    border-left: 3px solid var(--sky);
+    padding-left: 28px;
+  }
+  .brand-spread-attr {
+    font-size: 12px;
+    color: var(--fog);
+    letter-spacing: 0.06em;
+    margin-top: 24px;
+    padding-left: 31px;
+  }
+
+  .ambient-band {
+    background: var(--canvas);
+    transition: background-color 0.2s ease;
+  }
+  .ambient-band > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .store-section {
+    padding: 0;
+    max-width: none;
+    margin: 0;
+    background: var(--canvas);
+  }
+  .store-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .store-split-tokyo {
+    grid-template-rows: auto auto;
+    min-height: auto;
+  }
+  .store-split-intro {
+    grid-column: 1;
+    grid-row: 1;
+    padding: clamp(64px, 8vw, 100px) clamp(40px, 6vw, 88px) clamp(28px, 4vw, 40px);
+    background: var(--canvas);
+  }
+  .store-split-tokyo-spacer {
+    grid-column: 2;
+    grid-row: 1;
+    background: var(--canvas);
+  }
+  .store-split-feature {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0 clamp(40px, 6vw, 88px) clamp(64px, 8vw, 100px);
+    background: var(--canvas);
+  }
+  .store-split-tokyo .store-split-feature {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    align-self: start;
+    min-height: auto;
+    padding-top: calc(clamp(72px, 11vh, 148px) + (clamp(480px, 65vh, 700px) - 7.5em) / 2);
+    padding-bottom: clamp(32px, 4vw, 48px);
+  }
+  .store-split-tokyo .store-split-feature .store-feature-body {
+    margin-left: 0;
+    margin-right: 0;
+    max-width: none;
+  }
+  .store-split-tokyo .store-split-visual {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    padding: clamp(72px, 11vh, 148px) 0 0;
+    background: var(--canvas);
+    display: flex;
+    flex-direction: column;
+  }
+  .store-visual-frame {
+    position: relative;
+    overflow: hidden;
+    height: clamp(480px, 65vh, 700px);
+    border-radius: 2px;
+    flex: none;
+  }
+  .store-split-tokyo .store-visual-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 84%;
+    transform: scale(1.08);
+    transform-origin: center center;
+    display: block;
+  }
+  .store-split-copy-inner {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: clamp(24px, 5vw, 64px);
+  }
+  .store-split-london-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(64px, 8vw, 100px) clamp(40px, 6vw, 88px);
+    background: var(--canvas);
+    min-height: clamp(560px, 78vh, 760px);
+  }
+  .store-split-london .store-split-copy-inner {
+    margin-left: clamp(24px, 5vw, 64px);
+    margin-right: auto;
+  }
+  .store-split-london .store-feature-body {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .store-closing-quote {
+    padding: clamp(128px, 20vh, 220px) 48px;
+    background: var(--canvas);
+    display: flex;
+    justify-content: center;
+  }
+  .store-closing-quote .tenant-quote {
+    max-width: 640px;
+    width: 100%;
+    background: transparent;
+    border-left: none;
+    padding: 0;
+    text-align: center;
+  }
+  .store-closing-quote .tenant-quote-text {
+    text-align: center;
+  }
+  .store-closing-quote .tenant-quote-attr {
+    text-align: center;
+  }
+  .store-feature-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  .store-feature-body {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--graphite);
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: clamp(24px, 5vw, 64px);
+  }
+  .store-split-visual {
+    position: relative;
+    overflow: hidden;
+  }
+  .store-split-london {
+    background: var(--canvas);
+  }
+  .store-split-london .store-split-visual {
+    height: clamp(560px, 78vh, 760px);
+  }
+  .store-split-london .store-split-visual img {
+    min-height: clamp(560px, 78vh, 760px);
+    height: 100%;
+  }
+  .store-split-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .store-details-wrap {
+    background: linear-gradient(180deg, var(--canvas) 0%, var(--mist) 38%, var(--ice) 100%);
+    padding: clamp(56px, 7vw, 88px) 0 clamp(88px, 10vw, 112px);
+  }
+  .store-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--soft-ash);
+    border-top: 1px solid var(--soft-ash);
+    border-bottom: 1px solid var(--soft-ash);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .store-detail-cell { background: var(--canvas); padding: 32px 28px; }
+  .store-detail-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fog);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .store-detail-value {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .store-detail-note { font-size: 12px; color: var(--fog); line-height: 1.65; }
+
+  .why-section {
+    background: var(--ice);
+    padding: 0 0 100px;
+    max-width: 100%;
+    border-top: 1px solid var(--soft-ash);
+    border-bottom: 1px solid var(--soft-ash);
+  }
+  .why-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 48px 64px;
+  }
+  .why-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 500;
+    color: var(--charcoal);
+    line-height: 1.15;
+    margin-bottom: 0;
+  }
+  .why-title em { font-style: normal; font-weight: 600; color: var(--slate-deep); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--soft-ash);
+    border-top: 1px solid var(--soft-ash);
+    border-bottom: 1px solid var(--soft-ash);
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .why-item { background: var(--canvas); padding: 40px 36px; }
+  .why-number {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 400;
+    color: #D5D0C8;
+    line-height: 1;
+    margin-bottom: 18px;
+    letter-spacing: 0.04em;
+  }
+  .why-item-title {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+  }
+  .why-item-body { font-size: 13px; color: var(--graphite); line-height: 1.8; font-weight: 300; }
+
+  .tenant-section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .tenant-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 56px;
+  }
+  .tenant-table { width: 100%; border-collapse: collapse; }
+  .tenant-table tr { border-bottom: 1px solid var(--soft-ash); }
+  .tenant-table tr:first-child { border-top: 1px solid var(--charcoal); }
+  .tenant-table td { padding: 18px 0; font-size: 14px; vertical-align: top; }
+  .tenant-table td:first-child {
+    color: var(--fog);
+    width: 38%;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding-top: 20px;
+    font-weight: 500;
+  }
+  .tenant-table td:last-child { color: var(--charcoal); font-weight: 500; }
+  .tenant-quote {
+    background: var(--ice);
+    padding: 40px;
+    position: relative;
+    border-left: 3px solid var(--sky);
+  }
+  .tenant-quote-text {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .tenant-quote-attr { font-size: 12px; color: var(--fog); letter-spacing: 0.06em; }
+
+  .footer-cta {
+    border-top: 1px solid var(--soft-ash);
+    padding: 80px 48px;
+    text-align: center;
+    background: var(--ice);
+  }
+  .footer-cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .footer-cta-title em { font-style: normal; font-weight: 700; color: var(--slate-deep); }
+  .footer-cta-sub { font-size: 14px; color: var(--fog); margin-bottom: 36px; }
+  .footer-contact { font-size: 13px; color: var(--fog); margin-top: 20px; }
+  .footer-contact strong { color: var(--charcoal); }
+
+  footer {
+    border-top: 1px solid var(--soft-ash);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--canvas);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-brand {
+    font-family: var(--font-logo);
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: var(--charcoal);
+  }
+  .footer-note { font-size: 11px; color: var(--fog); }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 960px) {
+    nav { padding: 0 24px; }
+    .nav-links { gap: 16px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero { padding: 100px 24px 80px; }
+    section, .tenant-section { padding: 72px 24px; }
+    .store-split-tokyo { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .store-split-intro,
+    .store-split-tokyo-spacer,
+    .store-split-feature,
+    .store-split-tokyo .store-split-visual { grid-column: 1; grid-row: auto; }
+    .store-split-tokyo-spacer { display: none; }
+    .store-split-intro,
+    .store-split-london-copy { padding: 48px 24px; min-height: auto; }
+    .store-split-feature { padding: 48px 24px; }
+    .store-split-tokyo .store-split-feature {
+      min-height: auto;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .store-split-copy-inner,
+    .store-feature-body { margin-left: 0; margin-right: 0; max-width: none; }
+    .store-closing-quote { padding: 104px 24px; }
+    .store-split-tokyo .store-split-visual {
+      padding: 48px 0 0;
+      background: var(--canvas);
+    }
+    .store-visual-frame,
+    .store-split-tokyo .store-visual-frame img {
+      height: clamp(360px, 56vh, 500px);
+      min-height: auto;
+    }
+    .store-split-london {
+      grid-template-columns: 1fr;
+    }
+    .store-split-london .store-split-visual,
+    .store-split-london .store-split-london-copy {
+      grid-column: 1;
+      grid-row: auto;
+      width: 100%;
+      min-height: auto;
+    }
+    .store-split-london .store-split-london-copy {
+      order: 1;
+      padding: 48px 24px;
+    }
+    .store-split-london .store-split-visual {
+      order: 2;
+      padding: 0 0 48px;
+    }
+    .store-split-london .store-split-visual img {
+      width: 100%;
+      height: clamp(360px, 56vh, 500px);
+      min-height: auto;
+      object-fit: cover;
+      display: block;
+    }
+    .store-details-wrap { padding: 48px 0 72px; }
+    .store-details { grid-template-columns: 1fr; }
+    .story-grid, .tenant-grid { grid-template-columns: 1fr; gap: 48px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-inner { padding: 0 24px; }
+    .brand-spread {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding: 72px 24px;
+    }
+    .why-header { padding: 72px 24px 48px; }
+    .why-section { padding-bottom: 72px; }
+    .why-grid { grid-template-columns: 1fr; gap: 1px; }
+    .hero-bg-tint {
+      background: linear-gradient(
+        165deg,
+        rgba(38, 50, 60, 0.72) 0%,
+        rgba(38, 50, 60, 0.48) 45%,
+        rgba(38, 50, 60, 0.12) 72%,
+        transparent 100%
+      );
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="announcement">
+  斯堪的纳维亚手工制作 · 零添加糖 · 仅用天然原料
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">Jam by Adam</a>
+  <ul class="nav-links">
+    <li><a href="#story">品牌故事</a></li>
+    <li><a href="#products">产品系列</a></li>
+    <li><a href="#store">门店概念</a></li>
+    <li><a href="#why">合作价值</a></li>
+    <li><a href="#contact" class="nav-cta">联系我们</a></li>
+  </ul>
+</nav>
+
+<div class="hero-wrap">
+  <div class="hero-bg">
+    <img
+      class="hero-bg-photo"
+      src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=3840&q=100"
+      srcset="
+        https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=3840&q=100 3840w,
+        https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=5120&q=100 5120w,
+        https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=6400&q=100 6400w"
+      sizes="100vw"
+      alt=""
+      fetchpriority="high"
+      referrerpolicy="no-referrer"
+      onerror="this.onerror=null;this.src='jam_by_adam_images/2nd.png';this.removeAttribute('srcset');">
+    <img
+      class="hero-bg-photo-vivid"
+      src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=3840&q=100"
+      srcset="
+        https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=3840&q=100 3840w,
+        https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=5120&q=100 5120w,
+        https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=6400&q=100 6400w"
+      sizes="100vw"
+      alt=""
+      aria-hidden="true"
+      referrerpolicy="no-referrer"
+      onerror="this.remove();">
+    <div class="hero-bg-tint"></div>
+    <div class="hero-fog"></div>
+    <div class="hero-fog f2"></div>
+    <div class="hero-rain"></div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">北欧 · 高端 · 无糖</div>
+      <h1 class="hero-title">
+        <span class="hero-title-lead">慢熬果酱的</span><br>
+        <em>艺术。</em>
+      </h1>
+      <p class="hero-desc">
+        Jam by Adam 重新定义晨间仪式。源自斯堪的纳维亚北极森林，我们带来丝滑、层次丰富、完全不含精制糖的果酱——为不愿妥协的新一代而设计。
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">越橘 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">云莓 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">苔原蓝莓 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">冰川沙棘 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">北极覆盆子 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">黑加仑 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">玫瑰果 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">越橘 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">云莓 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">苔原蓝莓 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">冰川沙棘 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">北极覆盆子 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">黑加仑 <span class="marquee-dot">·</span></span>
+    <span class="marquee-item">玫瑰果 <span class="marquee-dot">·</span></span>
+  </div>
+</div>
+
+<section id="story">
+  <div class="story-grid">
+    <div>
+      <div class="section-eyebrow reveal">品牌故事</div>
+      <h2 class="section-title reveal reveal-delay-1">诞生于<em>北极森林，</em><br>为现代餐桌而生。</h2>
+      <p class="section-body reveal reveal-delay-2">
+        Adam 曾在瑞典北部森林中度过了三个采撷季，才真正理解果酱可以是什么模样——不是甜腻、单一、千篇一律，而是层次丰富、复杂多元，值得放慢脚步细细品味。
+      </p>
+      <p class="section-body reveal reveal-delay-2" style="margin-top:16px;">
+        每一款 Jam by Adam 果酱均采用单一产地北欧果实，以桦木糖醇天然增甜，质地打破品类常规：丝滑不粘、明亮不甜腻。
+      </p>
+      <div class="story-stats reveal reveal-delay-3">
+        <div class="stat-cell">
+          <div class="stat-number"><em>0g</em></div>
+          <div class="stat-label">精制糖</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number"><em>7</em></div>
+          <div class="stat-label">北欧风味</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number"><em>3</em></div>
+          <div class="stat-label">覆盖国家</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-number"><em>2019</em></div>
+          <div class="stat-label">创立于斯德哥尔摩</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-image reveal reveal-delay-2">
+      <video class="bg-video" src="https://jam-by-adam-assets-1451027624.cos.ap-shanghai.myqcloud.com/video2.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto" aria-label="瑞典森林与天然食材"></video>
+    </div>
+  </div>
+</section>
+
+<div class="products-section" id="products">
+  <div class="products-inner">
+    <div class="products-header">
+      <div>
+        <div class="section-eyebrow reveal">产品系列</div>
+        <h2 class="section-title reveal reveal-delay-1">七种风味，<br><em>一种哲学。</em></h2>
+      </div>
+      <a href="#contact" class="btn-primary reveal">索取完整产品目录</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-image">
+          <span class="product-tag">畅销款</span>
+          <video class="bg-video" src="https://jam-by-adam-assets-1451027624.cos.ap-shanghai.myqcloud.com/lingov.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto" aria-label="北极越橘"></video>
+        </div>
+        <div class="product-name">北极越橘</div>
+        <div class="product-sub">酸爽 · 层次 · 丝滑</div>
+      </div>
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-image">
+          <video class="bg-video" src="https://jam-by-adam-assets-1451027624.cos.ap-shanghai.myqcloud.com/cloudv.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto" aria-label="极光云莓"></video>
+        </div>
+        <div class="product-name">极光云莓</div>
+        <div class="product-sub">蜜感 · 花香 · 珍稀</div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-image">
+          <span class="product-tag">新品</span>
+          <video class="bg-video" src="https://jam-by-adam-assets-1451027624.cos.ap-shanghai.myqcloud.com/bluev.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto" aria-label="苔原蓝莓"></video>
+        </div>
+        <div class="product-name">苔原蓝莓</div>
+        <div class="product-sub">深邃 · 泥土 · 醇厚</div>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-image">
+          <video class="bg-video" src="https://jam-by-adam-assets-1451027624.cos.ap-shanghai.myqcloud.com/seav2.mp4" autoplay muted loop playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto" aria-label="冰川沙棘"></video>
+        </div>
+        <div class="product-name">冰川沙棘</div>
+        <div class="product-sub">柑橘 · 明亮 · 北欧</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ambient-band" id="ambient-band">
+<div class="brand-spread">
+  <div class="brand-spread-visual reveal" role="img" aria-label="Jam by Adam 品牌与产品"></div>
+  <div class="reveal reveal-delay-1">
+    <blockquote class="brand-spread-quote">
+      三个采撷季，一片北极森林，一座斯德哥尔摩厨房里熬出的第一罐果酱——Adam 想证明的事很简单：真正好的味道，来自愿意等待的人，也值得被认真记住。
+    </blockquote>
+    <div class="brand-spread-attr">Adam · 创始人</div>
+  </div>
+</div>
+
+<section id="store" class="store-section">
+  <div class="store-split store-split-tokyo reveal">
+    <div class="store-split-intro">
+      <div class="store-split-copy-inner">
+        <div class="section-eyebrow">门店概念</div>
+        <h2 class="section-title">一个让你<em>慢下来的</em>空间。</h2>
+        <p class="section-body" style="margin-bottom: 0;">
+          Jam by Adam 的每一个零售触点都被设计为一次停顿——邀请您品尝、驻足、探索。我们不是便利型消费，而是经过深思熟虑的选择。
+        </p>
+      </div>
+    </div>
+    <div class="store-split-tokyo-spacer" aria-hidden="true"></div>
+    <div class="store-split-feature">
+      <div class="store-split-copy-inner">
+        <div class="store-feature-title">东京旗舰店</div>
+        <p class="store-feature-body">从斯堪的纳维亚的克制比例与天然材质出发，空间融入和纸留白、浅橡木与低饱和色调等东京在地语言——开放品鉴台迎向街区动线，让北极森林的慢意，在表参道的日常步调里依然清晰可感。</p>
+      </div>
+    </div>
+    <div class="store-split-visual">
+      <div class="store-visual-frame">
+        <img src="jam_by_adam_images/tokyo%20store.png" alt="东京旗舰店内景" decoding="sync" loading="eager">
+      </div>
+    </div>
+  </div>
+
+  <div class="store-split store-split-london reveal">
+    <div class="store-split-visual">
+      <img src="jam_by_adam_images/london.png" alt="伦敦旗舰店内景" decoding="sync" loading="eager">
+    </div>
+    <div class="store-split-london-copy">
+      <div class="store-split-copy-inner">
+        <div class="store-feature-title">伦敦旗舰店</div>
+        <p class="store-feature-body">北欧的留白、原木与柔光被带入英式街区的语境——石灰墙面的肌理、拱形橱窗的节奏与 Chelsea 的晨间氛围彼此呼应，呈现一座既不刻意舶来、也不稀释品牌气质的果酱客厅。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="store-closing-quote reveal">
+    <div class="tenant-quote">
+      <div class="tenant-quote-text">
+        「一家店不必大声宣告自己。我们从北欧借来留白、原木与柔光，从每一座城市借来它的街区节奏——再把果酱的慢，安放进一处你路过时会想推门进去的空间。」
+      </div>
+      <div class="tenant-quote-attr">Adam，创始人 · Jam by Adam</div>
+    </div>
+  </div>
+
+  <div class="store-details-wrap">
+  <div class="store-details reveal">
+    <div class="store-detail-cell">
+      <div class="store-detail-label">目标面积</div>
+      <div class="store-detail-value">120 – 180 m²</div>
+      <div class="store-detail-note">含品鉴台、完整产品展示墙及私密活动空间。</div>
+    </div>
+    <div class="store-detail-cell">
+      <div class="store-detail-label">门店形式</div>
+      <div class="store-detail-value">旗舰店 + 品鉴区</div>
+      <div class="store-detail-note">以现场品鉴台为核心的零售体验——而非交易型柜台。</div>
+    </div>
+    <div class="store-detail-cell">
+      <div class="store-detail-label">目标客流</div>
+      <div class="store-detail-value">高端餐饮区</div>
+      <div class="store-detail-note">理想邻近品牌：手工食品、生活方式概念店及高端家居。</div>
+    </div>
+    <div class="store-detail-cell">
+      <div class="store-detail-label">设计语言</div>
+      <div class="store-detail-value">克制 · 留白 · 原生</div>
+      <div class="store-detail-note">以天然木作、手工织物与粗陶器物构成柔和层次；低饱和色调、开放动线与克制标识，让空间本身成为品牌最完整的表达。</div>
+    </div>
+    <div class="store-detail-cell">
+      <div class="store-detail-label">营收模式</div>
+      <div class="store-detail-value">零售 + 体验</div>
+      <div class="store-detail-note">产品销售、品鉴活动及私人品牌联名合作。</div>
+    </div>
+    <div class="store-detail-cell">
+      <div class="store-detail-label">开业时间</div>
+      <div class="store-detail-value">2026 年 Q3</div>
+      <div class="store-detail-note">目标 4 个月装修期。2026 年 Q1 末签署意向书。</div>
+    </div>
+  </div>
+  </div>
+</section>
+</div>
+
+<div class="why-section" id="why">
+  <div class="why-header">
+    <h2 class="why-title reveal">为何 <em>Jam by Adam</em><br>适合您的商场。</h2>
+  </div>
+  <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-number">01</div>
+        <div class="why-item-title">填补品类空白</div>
+        <div class="why-item-body">高端手工果酱在中国零售市场仍是尚未饱和的品类。我们不与现有租户竞争——而是填补真正的市场空白。</div>
+      </div>
+      <div class="why-item reveal reveal-delay-1">
+        <div class="why-number">02</div>
+        <div class="why-item-title">停留时间，不止客流</div>
+        <div class="why-item-body">品鉴台模式创造真实停留——顾客平均在店 18 分钟。在商场语境下，这意味着带动邻近品牌的交叉到访。</div>
+      </div>
+      <div class="why-item reveal reveal-delay-2">
+        <div class="why-number">03</div>
+        <div class="why-item-title">契合送礼文化</div>
+        <div class="why-item-body">包装与定价（¥88–¥388）精准切入中国送礼甜蜜点。高复购率，重要节日前后季节性销售显著提升。</div>
+      </div>
+      <div class="why-item reveal reveal-delay-1">
+        <div class="why-number">04</div>
+        <div class="why-item-title">年轻高净值客群</div>
+        <div class="why-item-body">核心买家 25–38 岁，注重健康，愿为产地故事付费。这是每个高端商场都在积极争夺的人群。</div>
+      </div>
+      <div class="why-item reveal reveal-delay-2">
+        <div class="why-number">05</div>
+        <div class="why-item-title">内容驱动品牌</div>
+        <div class="why-item-body">小红书与微信社群带来自然到店流量。我们不仅依赖商场客流——更自带受众。</div>
+      </div>
+      <div class="why-item reveal reveal-delay-3">
+        <div class="why-number">06</div>
+        <div class="why-item-title">联合营销激活</div>
+        <div class="why-item-body">积极参与商场级营销活动：季节快闪、跨品牌品鉴活动及商场独家款——全部联合品牌推广。</div>
+      </div>
+  </div>
+</div>
+
+<section id="profile" class="tenant-section">
+  <div class="section-eyebrow reveal">租户资料</div>
+  <h2 class="section-title reveal reveal-delay-1">决策所需的<br><em>全部信息。</em></h2>
+  <div class="tenant-grid">
+    <div class="reveal">
+      <table class="tenant-table">
+        <tr><td>品牌</td><td>Jam by Adam</td></tr>
+        <tr><td>创立</td><td>瑞典斯德哥尔摩 · 2019</td></tr>
+        <tr><td>品类</td><td>高端手工食品</td></tr>
+        <tr><td>价格区间</td><td>¥88 – ¥388 / 件</td></tr>
+        <tr><td>目标面积</td><td>120 – 180 m²</td></tr>
+        <tr><td>门店形式</td><td>旗舰店 + 品鉴台</td></tr>
+        <tr><td>开业目标</td><td>2026 年 Q3</td></tr>
+        <tr><td>现有门店</td><td>斯德哥尔摩 · 东京 · 伦敦</td></tr>
+        <tr><td>中国战略</td><td>上海旗舰店 → 一线城市扩张</td></tr>
+        <tr><td>联系人</td><td>Adam · 商务拓展总监</td></tr>
+      </table>
+    </div>
+    <div class="tenant-quote reveal reveal-delay-1">
+      <div class="tenant-quote-text">
+        「一瓶果酱值得被慢慢打开，一个品牌也是。我们等的从不是多一个铺位，而是一处足够安静、足够尊重时间的空间——在那里，顾客愿意停下脚步，业主愿意并肩，把 Jam by Adam 当作一段可以被记住的故事。」
+      </div>
+      <div class="tenant-quote-attr">Adam，创始人 · Jam by Adam</div>
+    </div>
+  </div>
+</section>
+
+<div class="footer-cta" id="contact">
+  <h2 class="footer-cta-title reveal">准备好聊聊？<br><em>我们也是。</em></h2>
+  <p class="footer-cta-sub reveal reveal-delay-1">我们正在积极寻找上海合作伙伴，共同打造中国旗舰店。</p>
+  <a href="mailto:adam@jambyadam.com" class="btn-primary reveal reveal-delay-2">取得联系</a>
+  <p class="footer-contact reveal reveal-delay-3">
+    或直接联系：<strong>adam@jambyadam.com</strong> · <strong>+86 138 0000 0000</strong>
+  </p>
+</div>
+
+<footer>
+  <div class="footer-brand">Jam by Adam</div>
+  <div class="footer-note">斯德哥尔摩 · 创立于 2019 · 保密品牌提案文件</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  (function initAmbientBand() {
+    const band = document.getElementById('ambient-band');
+    if (!band) return;
+
+    const ice = { r: 244, g: 247, b: 250 };
+    const canvas = { r: 255, g: 255, b: 255 };
+
+    function mix(from, to, t) {
+      return {
+        r: Math.round(from.r + (to.r - from.r) * t),
+        g: Math.round(from.g + (to.g - from.g) * t),
+        b: Math.round(from.b + (to.b - from.b) * t)
+      };
+    }
+
+    function updateAmbientBand() {
+      const rect = band.getBoundingClientRect();
+      const scrollSpan = Math.max(rect.height - window.innerHeight * 0.35, 1);
+      const scrolled = Math.min(Math.max(window.innerHeight * 0.55 - rect.top, 0), scrollSpan);
+      const progress = scrolled / scrollSpan;
+
+      let color;
+      if (progress < 0.62) {
+        color = canvas;
+      } else {
+        color = mix(canvas, ice, (progress - 0.62) / 0.38);
+      }
+
+      band.style.backgroundColor = `rgb(${color.r}, ${color.g}, ${color.b})`;
+    }
+
+    window.addEventListener('scroll', updateAmbientBand, { passive: true });
+    window.addEventListener('resize', updateAmbientBand);
+    updateAmbientBand();
+  })();
+
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.opacity = link.getAttribute('href') === `#${current}` ? '1' : '';
+    });
+  });
+
+  (function initWeChatVideos() {
+    const videos = document.querySelectorAll('.bg-video');
+    if (!videos.length) return;
+
+    let interactionHandled = false;
+
+    function playVideo(video) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.setAttribute('muted', '');
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function() {});
+      }
+    }
+
+    function playAllVideos() {
+      videos.forEach(playVideo);
+    }
+
+    function bindWeixinBridge() {
+      if (typeof WeixinJSBridge === 'undefined') return;
+      WeixinJSBridge.invoke('getNetworkType', {}, playAllVideos);
+    }
+
+    videos.forEach(function(video) {
+      video.addEventListener('loadedmetadata', function() {
+        playVideo(video);
+      });
+      video.addEventListener('canplay', function() {
+        playVideo(video);
+      });
+    });
+
+    if (typeof WeixinJSBridge !== 'undefined') {
+      bindWeixinBridge();
+    } else {
+      document.addEventListener('WeixinJSBridgeReady', bindWeixinBridge, false);
+    }
+
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) playAllVideos();
+    });
+
+    function onFirstInteraction() {
+      if (interactionHandled) return;
+      interactionHandled = true;
+      playAllVideos();
+      document.removeEventListener('touchstart', onFirstInteraction);
+      document.removeEventListener('click', onFirstInteraction);
+    }
+    document.addEventListener('touchstart', onFirstInteraction, { passive: true });
+    document.addEventListener('click', onFirstInteraction);
+
+    if ('IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) playVideo(entry.target);
+        });
+      }, { threshold: 0.2 });
+      videos.forEach(function(video) {
+        videoObserver.observe(video);
+      });
+    }
+
+    playAllVideos();
+  })();
+</script>
+
+</body>
+</html>
